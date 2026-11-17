@@ -1,32 +1,24 @@
 use std::path::PathBuf;
 
-use vga::{SCReg, VGABuilder};
-
 use crate::assets;
-use crate::config::{self, default_iw_config};
+use crate::config::default_iw_config;
 use crate::def::{
     ActiveType, At, ClassType, Difficulty, Dir, DirType, DoorAction, DoorLock, DoorType, GameState,
     LevelState, MAP_SIZE, NUM_AREAS, ObjKey, ObjType, Sprite, StaticKind, StaticType, WeaponType,
     new_game_state,
 };
-use crate::draw::init_ray_cast;
 use crate::fixed::{Fixed, ZERO};
 use crate::game::setup_game_level;
 use crate::loader::Loader;
-use crate::rc::{Input, RenderContext};
-use crate::sd;
-use crate::start::start_test;
 use crate::start::{OBJ_TYPE_LEN, STAT_TYPE_LEN, save_the_game};
 use crate::test_util::start_test_iw;
 
-use super::new_view_size;
 use super::{do_load, null_obj_type};
 
 // Read a original W3D savegame and writes it back. Should result in almost
 // the same save game files (there are currently differences that are WiP to achieve
 // a full load of savegames in IW)
 #[tokio::test]
-#[cfg(feature = "test")]
 async fn test_do_load_and_save_save0() {
     let episode = 0;
     let map_on = 1;
@@ -103,7 +95,7 @@ async fn test_do_load_and_save_save0() {
         0,
     )
     .await;
-    check_written_save_0(&loader);
+    check_written_save_0(&loader).await;
 
     // load save9 again, it should result in the same game state as the load of save0
     let checksum_passed = do_load(
@@ -384,7 +376,6 @@ async fn check_written_save_0(loader: &Loader) {
 
 // save game 1 is a manipulated/cheated one. Lives were edited to 99.
 #[tokio::test]
-#[cfg(feature = "test")]
 async fn test_do_load_save1() {
     let episode = 0;
     let map_on = 1;

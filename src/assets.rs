@@ -1083,7 +1083,7 @@ pub fn load_demo(loader: &Loader, demo: GraphicNum) -> Result<Vec<u8>, String> {
     Ok(demo_data)
 }
 
-fn load_all_graphics(
+pub fn load_all_graphics(
     loader: &Loader,
     patch_config: &Option<PatchConfig>,
 ) -> Result<(Vec<Graphic>, Vec<Font>, TileData, Vec<String>), String> {

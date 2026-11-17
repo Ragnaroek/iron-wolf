@@ -1,0 +1,4 @@
+NEXT: Add all keyboard keys to vga-emu! and test egui impl!
+==> commit if working (with vga-emu crates.io released version!)
+
+NEXT1: ports release FreeBSD

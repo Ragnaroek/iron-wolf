@@ -1,8 +1,6 @@
 use std::sync::Arc;
 use tokio::runtime::Runtime;
 
-use opl::OPLSettings;
-
 use crate::assets::{DigiChannel, Music, SoundName};
 use crate::def::{Assets, ObjType};
 use crate::draw::RayCast;
@@ -18,12 +16,6 @@ pub fn startup(_rt: Arc<Runtime>) -> Result<Sound, String> {
 pub fn test_sound() -> Sound {
     Sound {}
 }
-
-const OPL_SETTINGS: OPLSettings = OPLSettings {
-    mixer_rate: 49716,
-    imf_clock_rate: 700,
-    adl_clock_rate: 140,
-};
 
 impl Sound {
     pub fn is_sound_playing(&mut self, _sound: SoundName) -> bool {
@@ -63,17 +55,6 @@ impl Sound {
         _assets: &Assets,
         _rc: &RayCast,
         _obj: &ObjType,
-    ) {
-        // do nothing
-    }
-
-    fn play_sound_loc_global(
-        &mut self,
-        _sound: SoundName,
-        _assets: &Assets,
-        _rc: &RayCast,
-        _tile_x: usize,
-        _tile_y: usize,
     ) {
         // do nothing
     }
