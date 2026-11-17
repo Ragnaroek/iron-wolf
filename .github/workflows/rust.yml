@@ -31,5 +31,8 @@ jobs:
           sudo apt-get install -y \
                       just libsdl2-dev libsdl2-ttf-dev libsdl2-mixer-dev
 
-      - name: Test All
-        run: just test-all
+      - name: Build
+        run: just build-all
+
+      - name: Test
+        run: just test

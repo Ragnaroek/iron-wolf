@@ -1,24 +1,24 @@
-#[cfg(feature = "sdl")]
+#[cfg(all(any(feature = "sdl", feature = "egui"), not(test)))]
 pub mod sd_sdl;
-#[cfg(feature = "sdl")]
+#[cfg(all(any(feature = "sdl", feature = "egui"), not(test)))]
 pub use sd_sdl::{DigiSound, Sound, startup};
 
-#[cfg(feature = "web")]
+#[cfg(all(feature = "web", not(test)))]
 pub mod sd_web;
-#[cfg(feature = "web")]
+#[cfg(all(feature = "web", not(test)))]
 pub use sd_web::{DigiSound, Sound, startup};
 
-#[cfg(feature = "test")]
+#[cfg(test)]
 pub mod sd_sdl;
-#[cfg(feature = "test")]
+#[cfg(test)]
 pub mod sd_tst;
-#[cfg(feature = "test")]
+#[cfg(test)]
 pub use sd_sdl::DigiSound;
-#[cfg(feature = "test")]
+#[cfg(test)]
 pub use sd_tst::{Sound, startup, test_sound};
 
-#[cfg(feature = "test")]
 #[path = "./mod_test.rs"]
+#[cfg(test)]
 mod mod_test;
 
 use crate::{

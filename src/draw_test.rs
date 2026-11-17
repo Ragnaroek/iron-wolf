@@ -1,14 +1,11 @@
 use crate::agent::S_PLAYER;
-use crate::assets;
 use crate::def::{
     Actors, ClassType, DirType, DoorAction, DoorLock, DoorType, FL_NEVERMARK, Level, LevelState,
     MAP_SIZE, MAX_ACTORS, ObjType,
 };
 use crate::draw::{Hit, Op, calc_height, init_ray_cast};
 use crate::fixed::Fixed;
-use crate::loader::Loader;
 use crate::map::MapSegs;
-use crate::rc::{Input, RenderContext};
 use crate::start::new_view_size;
 use crate::test_util::test_context;
 
@@ -317,7 +314,6 @@ fn test_init_ray_cast_consts() {
     assert_eq!(rc.view_y, 3788164);
 }
 
-#[cfg(feature = "test")]
 #[test]
 fn test_calc_height() {
     let prj = new_view_size(19);

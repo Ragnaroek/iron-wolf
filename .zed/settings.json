@@ -6,10 +6,10 @@
   "lsp": {
     "rust-analyzer": {
       "initialization_options": {
+        "cfg": { "setTest": false },
         "cargo": {
           "features": [
-            "sdl",
-            "test"
+            "egui",
           ]
         }
       }

@@ -3,6 +3,7 @@
 #![feature(ascii_char)]
 #![feature(ascii_char_variants)]
 #![feature(duration_millis_float)]
+#![cfg_attr(test, feature(test))]
 
 pub mod act1;
 pub mod act2;
@@ -37,5 +38,5 @@ pub mod vl;
 #[cfg(feature = "web")]
 pub mod web;
 
-#[cfg(feature = "test")]
+#[cfg(test)]
 pub mod test_util;
