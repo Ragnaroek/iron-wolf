@@ -122,7 +122,7 @@ pub fn iw_start(loader: Loader, iw_config: IWConfig) -> Result<(), String> {
         #[cfg(all(feature = "sdl", not(test)))]
         run_wolf(
             builder
-                .build(vga::backend_sdl2::Sdl3RenderBackend::new())
+                .build(vga::backend_sdl2::Sdl2RenderBackend::new())
                 .expect("sdl"),
             loader,
             iw_config,
